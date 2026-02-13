@@ -119,6 +119,31 @@ Rimuovi dal vettore tutti i valori minori di zero.
 Ordina il vettore risultante in ordine crescente.
      */
 
+    int NumNegativi = count_if(arr.begin(), arr.end(), [](int n) {return n < 0; });
+    if (NumNegativi > 0) {
+        std::cout << "esiste almmeno un valore negativo" << std::endl;
+    } else {
+        std::cout << "non esiste almmen un valore negativo" << std::endl;
+    }
+
+    auto primo = find_if(arr.begin(), arr.end(), [](int n) {return n > 30; });
+    if (primo != arr.end()) {
+        std::cout << "esiste almmen un numero di 30: "<< *primo << std::endl;
+    } else {
+        std::cout << "non esiste almmen un numero di 30" << std::endl;
+    }
+
+    arr.erase(
+        remove_if(arr.begin(), arr.end(), [](int n) {return n < 0; }), arr.end()
+    );
+
+    std::sort(arr.begin(), arr.end());
+
+    std::cout << "array ordinato: " << std::endl;
+    for (const auto& elem : arr) {
+        std::cout << elem << " ";
+    }
+    std::cout << "\n\n";
 
 
     return 0;
