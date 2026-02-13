@@ -66,13 +66,60 @@ void es1() {
     std::cout << "\n\n";
 }
 
+void es2() {
+    std::cout << "es 2\n" << std::endl;
+
+    std::pmr::vector<int> arr = {5, 18, 21, 40, 7, 9, 60, 11, 3, 100, 8, 2};
+
+    for (const auto& elem : arr) {
+        std::cout << elem << " ";
+    }
+    std::cout << "\n\n";
+
+    auto primoMagg50 = std::find_if(arr.begin(), arr.end(), [](int n) {return n > 50; });
+
+    if (primoMagg50 != arr.end()) {
+        std::cout << "esiste almeno un numeo maggiore di 50 ed e': "<< *primoMagg50 << std::endl;
+    } else {
+        std::cout << "NON esiste almeno un numeo maggiore di 50" << std::endl;
+    }
+
+    arr.erase(
+        remove_if(arr.begin(), arr.end(), [](int n) {return n%2 != 0; }), arr.end()
+    );
+
+    std::cout << "array ordinato: " << std::endl;
+    for (const auto& elem : arr) {
+        std::cout << elem << " ";
+    }
+    std::cout << "\n\n";
+}
+
 int main() {
 
     es0();
 
     es1();
 
-    std::cout << "es 2\n" << std::endl;
+    es2();
+
+
+    std::cout << "es 3\n" << std::endl;
+
+    std::pmr::vector<int> arr = {-5, -10, 20, 25, -30, 40, 0, -1, 60, 7};
+    for (const auto& elem : arr) {
+        std::cout << elem << " ";
+    }
+    std::cout << "\n\n";
+
+    /*
+    * Controlla se esiste almeno un valore non negativo.
+Trova il primo valore maggiore di 30.
+Rimuovi dal vettore tutti i valori minori di zero.
+Ordina il vettore risultante in ordine crescente.
+     */
+
+
 
     return 0;
 }
