@@ -3,9 +3,9 @@
 #include <array>
 #include <algorithm>
 #include <numeric>
+#include <vector>
 
-int main() {
-
+void es0() {
     std::array<int, 10> arr = {20, 50, -10, -40, 80, -30, 70, 55, 75, 5};
 
     std::cout << "Array originale: ";
@@ -32,11 +32,47 @@ int main() {
 
     int numNonNegativi = std::all_of(arr.begin(), arr.end(), [](int n) {return n >= 0; });
 
-    std::cout << "Tutti i valori sono non negativi? " << (numNonNegativi ? "SI" : "NO") << "\n";
+    std::cout << "Tutti i valori sono non negativi? " << (numNonNegativi ? "SI" : "NO") << "\n"<< std::endl;
+}
 
+void es1() {
     std::cout << "es 1\n" << std::endl;
 
-    
+    std::pmr::vector<int> arr = {15, -3, 22, -8, 7, 0, 14, -1, 9, 30};
+
+    for (const auto& elem : arr) {
+        std::cout << elem << " ";
+    }
+    std::cout << "\n\n";
+
+    // Trova il primo valore negativo presente nel vettore
+    auto primNeg = std::find_if(arr.begin(), arr.end(), [](int n) {return n < 0; });
+
+    if (primNeg != arr.end()) {
+        std::cout << "Il primo numeo negaivo e': " << *primNeg << "\n";
+    } else {
+        std::cout << "non ci sono numei negaivi" << std::endl;
+    }
+
+    arr.erase(
+        std::remove_if(arr.begin(), arr.end(), [](int n){ return n < 0; }),
+        arr.end()
+    );
+
+    std::cout << "array ordinato: " << std::endl;
+    for (const auto& elem : arr) {
+        std::cout << elem << " ";
+    }
+    std::cout << "\n\n";
+}
+
+int main() {
+
+    es0();
+
+    es1();
+
+    std::cout << "es 2\n" << std::endl;
 
     return 0;
 }
